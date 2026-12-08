@@ -12,7 +12,8 @@ def load_model():
 
 def detect_one(data, model=None):
     clean = validate_features(data)
-    model = model or load_model()
+    if model is None:
+        model = load_model()
     frame = pd.DataFrame([clean], columns=FEATURES)
     raw = float(model.decision_function(frame)[0])  # lower means more anomalous
     pred = int(model.predict(frame)[0])             # -1 anomaly, +1 normal
