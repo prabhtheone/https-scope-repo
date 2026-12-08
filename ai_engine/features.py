@@ -1,3 +1,4 @@
+import math
 """Feature contract for one aggregated HTTPS traffic window."""
 FEATURES = [
     "duration",
@@ -18,6 +19,8 @@ def validate_features(data):
     clean = {}
     for name in FEATURES:
         value = float(data[name])
+        if not math.isfinite(value):
+            raise ValueError(f"{name} must be a finite number")
         if value < 0:
             raise ValueError(f"{name} cannot be negative")
         clean[name] = value
